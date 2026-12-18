@@ -24,7 +24,7 @@ User (Streamlit UI + Persistent SQLite Chat History)
         │
         ├──► 2. `search_company_policy` (`tools/rag_tool.py`)
         │       • `ChromaDB` + `intfloat/multilingual-e5-small`
-        │       • MMR Retriever (`k=3`, `fetch_k=20`) + Warmup caching
+        │       • MMR Retriever (`k=2`, `fetch_k=5`) + Warmup caching
         │
         └──► 3. `calculate` (`tools/math_tool.py`)
                 • Safe `ast.parse` evaluator (operator whitelist, no `eval()`)
