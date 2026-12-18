@@ -84,8 +84,8 @@ business_ops_agent/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/adamamr90-ctrl/<https://github.com/adamamr90-ctrl/novatech-business-ops-agent.git>.git
-cd <YOUR_REPO_NAME>
+git clone https://github.com/adamamr90-ctrl/novatech-business-ops-agent.git
+cd novatech-business-ops-agent
 ```
 
 ### 2. Create a virtual environment & install dependencies
