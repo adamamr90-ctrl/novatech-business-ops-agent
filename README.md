@@ -127,4 +127,8 @@ python eval.py
 
 ## 📸 Screenshots
 
-*(Add your Streamlit UI screenshots here, e.g. `![UI](screenshots/demo.png)`)*
+### Multi-Tool Query (RAG Policy + SQL Database)
+![VIP Policy & Members](screenshots/ui_vip_policy.jpg)
+
+### Out-of-Scope Guardrails & Tools Used Expander
+![Out-of-Scope Guardrails](screenshots/ui_guardrails.jpg)
