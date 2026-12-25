@@ -1,5 +1,7 @@
 # NovaTech Business Operations AI Agent 🤖📊
 
+🚀 **Live Demo:** [Try NovaTech Operations Assistant on Streamlit Cloud](https://novatech-business-ops-agent-nvkzk65njcrzsrbntvkyhx.streamlit.app)
+
 A production-oriented **Multi-Tool AI Operations Agent** for e-commerce support and analytics, built with **LangChain / LangGraph**, **Groq**, **ChromaDB**, **SQLite**, and **Streamlit**.
 
 Instead of a single-purpose chatbot, this agent routes between **structured SQL database queries**, **unstructured company policy RAG**, and **safe AST arithmetic**—with multi-layer security guardrails, automatic multi-model rate-limit fallback, persistent chat history, and an automated evaluation suite.
