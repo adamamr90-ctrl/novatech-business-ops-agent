@@ -52,6 +52,21 @@ def build_system_prompt() -> str:
 from groq import RateLimitError
 
 def run_agent(question: str) -> dict:
+    if not config.GROQ_API_KEY:
+        return {
+            "answer": "Configuration error: GROQ_API_KEY is missing.",
+            "tools_used": [],
+            "tools_count": 0,
+            "model_used": None,
+        }
+    if not config.GROQ_MODELS:
+        return {
+            "answer": "Configuration error: No GROQ_MODELS configured.",
+            "tools_used": [],
+            "tools_count": 0,
+            "model_used": None,
+        }
+
     system_prompt = build_system_prompt()
 
     for model_id in config.GROQ_MODELS:

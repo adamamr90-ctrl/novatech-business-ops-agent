@@ -3,14 +3,31 @@ import os
 
 load_dotenv()
 
-GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
+def _get_secret(key: str, default: str = "") -> str:
+    val = os.getenv(key)
+    if val and val.strip():
+        return val.strip()
+    try:
+        import streamlit as st
+        if key in st.secrets:
+            return str(st.secrets[key]).strip()
+    except Exception:
+        pass
+    return default
+
+
+GROQ_API_KEY = _get_secret("GROQ_API_KEY")
 
 _raw_models = [
-    os.getenv("GROQ_MODEL_1"),
-    os.getenv("GROQ_MODEL_2"),
-    os.getenv("GROQ_MODEL_3"),
+    _get_secret("GROQ_MODEL_1"),
+    _get_secret("GROQ_MODEL_2"),
+    _get_secret("GROQ_MODEL_3"),
 ]
-GROQ_MODELS = [m.strip() for m in _raw_models if m and m.strip()]
+GROQ_MODELS = [m for m in _raw_models if m] or [
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b",
+]
 
 CHUNK_SIZE = 600
 CHUNK_OVERLAP = 100
