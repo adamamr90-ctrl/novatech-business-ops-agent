@@ -3,7 +3,7 @@ import os
 
 load_dotenv()
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY").strip()
+GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
 
 _raw_models = [
     os.getenv("GROQ_MODEL_1"),
@@ -30,7 +30,7 @@ K = 2
 MAX_ITERATIONS = 12
 MAX_TOKENS = 512 
 
-os.environ["HF_HUB_OFFLINE"] = "1"
+# Set HF_HUB_OFFLINE=1 in .env locally if you want to skip Hub checks after caching
 
 def check_api_key():
     if GROQ_API_KEY:

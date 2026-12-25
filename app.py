@@ -1,9 +1,12 @@
 import json
+import os
 import sqlite3
 import uuid
 from contextlib import closing
 import streamlit as st
+import config
 from agent import run_agent
+from setup_db import setup_database
 from tools.rag_tool import warmup_rag
 
 DB_FILE = "chat_history.db"
@@ -11,7 +14,9 @@ DB_FILE = "chat_history.db"
 
 @st.cache_resource
 def init_db():
-    """Create the table once per server run."""
+    """Create the chat history table and seed business.db if missing."""
+    if not os.path.exists(config.DB_PATH):
+        setup_database()
     with closing(sqlite3.connect(DB_FILE)) as connection, connection:
         connection.execute(
             "CREATE TABLE IF NOT EXISTS chats (id TEXT PRIMARY KEY, messages TEXT)"
